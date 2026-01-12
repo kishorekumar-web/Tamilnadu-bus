@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Nadu Ticket Booking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <img src="TamilNadu_Logo.svg.png" alt="Tamil Nadu Government Logo" class="logo">
+                <div class="header-text">
+                    <h1>Tamil Nadu State Transport Corporation</h1>
+                    <p>Easy and Convenient Travel Booking</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="booking-form">
+                <h2>Book Your Ticket</h2>
+                <form id="ticketForm">
+                    <div class="form-group">
+                        <label for="from">From:</label>
+                        <select id="from" required>
+                            <option value="">Select Origin</option>
+                            <option value="chennai">Chennai</option>
+                            <option value="madurai">Madurai</option>
+                            <option value="coimbatore">Coimbatore</option>
+                            <option value="tiruchirappalli">Tiruchirappalli</option>
+                            <option value="salem">Salem</option>
+                            <option value="tirunelveli">Tirunelveli</option>
+                            <option value="vellore">Vellore</option>
+                            <option value="thoothukudi">Thoothukudi</option>
+                            <option value="nagercoil">Nagercoil</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="to">To:</label>
+                        <select id="to" required>
+                            <option value="">Select Destination</option>
+                            <option value="chennai">Chennai</option>
+                            <option value="madurai">Madurai</option>
+                            <option value="coimbatore">Coimbatore</option>
+                            <option value="tiruchirappalli">Tiruchirappalli</option>
+                            <option value="salem">Salem</option>
+                            <option value="tirunelveli">Tirunelveli</option>
+                            <option value="vellore">Vellore</option>
+                            <option value="thoothukudi">Thoothukudi</option>
+                            <option value="nagercoil">Nagercoil</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Travel Date:</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passengers">Number of Passengers:</label>
+                        <input type="number" id="passengers" min="1" max="10" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="class">Class:</label>
+                        <select id="class" required>
+                            <option value="">Select Class</option>
+                            <option value="ordinary">Ordinary</option>
+                            <option value="ultra-deluxe">Ultra Deluxe</option>
+                            <option value="ac-sleeper">AC Sleeper</option>
+                            <option value="volvo">Volvo</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn">Search Buses</button>
+                </form>
+            </section>
+
+            <section class="results" id="results" style="display: none;">
+                <h2>Available Buses</h2>
+                <div class="bus-list" id="busList">
+                    <!-- Bus results will be populated here -->
+                </div>
+            </section>
+
+            <section class="payment" id="payment" style="display: none;">
+                <h2>Payment Details</h2>
+                <div class="booking-summary" id="bookingSummary">
+                    <!-- Booking summary will be populated here -->
+                </div>
+                <form id="paymentForm">
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number:</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiryDate">Expiry Date:</label>
+                            <input type="text" id="expiryDate" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV:</label>
+                            <input type="text" id="cvv" placeholder="123" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cardName">Cardholder Name:</label>
+                        <input type="text" id="cardName" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email for Confirmation:</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number for SMS:</label>
+                        <input type="tel" id="phone" placeholder="+91 9876543210" required>
+                    </div>
+
+                    <button type="submit" class="btn">Pay Now</button>
+                    <button type="button" class="btn btn-secondary" id="backToResults">Back to Results</button>
+                </form>
+            </section>
+
+            <section class="confirmation" id="confirmation" style="display: none;">
+                <h2>Booking Confirmed!</h2>
+                <div class="confirmation-details" id="confirmationDetails">
+                    <!-- Confirmation details will be populated here -->
+                </div>
+
+                <div class="notifications">
+                    <div class="notification sms">
+                        <h3>SMS Confirmation Sent</h3>
+                        <p id="smsMessage">Your ticket has been booked successfully. Ticket details sent to your mobile number.</p>
+                    </div>
+
+                    <div class="notification email">
+                        <h3>Email Confirmation Sent</h3>
+                        <p id="emailMessage">Your ticket details and e-ticket have been sent to your email address.</p>
+                    </div>
+                </div>
+
+                <button class="btn" id="newBooking">Book Another Ticket</button>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Tamil Nadu Government. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</body>
+</html>

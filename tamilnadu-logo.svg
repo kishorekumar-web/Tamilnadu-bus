@@ -1,0 +1,17 @@
+<svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="40" cy="40" r="38" fill="#FF9933" stroke="#FFFFFF" stroke-width="4"/>
+
+  <!-- Temple gopuram silhouette -->
+  <path d="M20 50 L25 45 L30 50 L35 45 L40 50 L45 45 L50 50 L55 45 L60 50 L60 70 L20 70 Z" fill="#FFFFFF"/>
+  <rect x="35" y="55" width="10" height="15" fill="#FFFFFF"/>
+  <rect x="37" y="57" width="6" height="11" fill="#FF9933"/>
+
+  <!-- TN Text -->
+  <text x="40" y="35" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="16" font-weight="bold">TN</text>
+
+  <!-- Small decorative elements -->
+  <circle cx="25" cy="25" r="2" fill="#FFFFFF"/>
+  <circle cx="55" cy="25" r="2" fill="#FFFFFF"/>
+  <circle cx="40" cy="20" r="1.5" fill="#FFFFFF"/>
+</svg>
